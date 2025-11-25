@@ -8,7 +8,7 @@ import QueryProvider from "./providers/QueryProvider";
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryProvider>
-      <RouterProvider router={router} />,
+      <RouterProvider router={router} />
     </QueryProvider>
   </StrictMode>
 );
