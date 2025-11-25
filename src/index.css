@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme{
+  --blue-100:#EAF0FE
+  --green-100:#E3FBED
+  --pink-100:#FBEEF8
+}
