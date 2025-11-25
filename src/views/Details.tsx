@@ -1,55 +1,68 @@
 import Button from "../components/ui/atoms/Button";
 import arrowIcon from "../assets/icons/arrowIcon.svg";
-import { Link } from "react-router";
+import { Link, useParams } from "react-router";
+import { formatId } from "../utils/numbers";
+import { usePokemonDetailsQuery } from "../api/pokemonQueries";
+import DetailsShimmer from "../components/ui/organisms/DetailsShimmer";
+import Error from "../components/layout/Error";
 export default function Details() {
+  const { id } = useParams();
+  const formattedId = formatId(id ? +id : 0);
+  const { data, isLoading, isError, error } = usePokemonDetailsQuery(
+    id ? +id : 0
+  );
+  if (isError) return <Error message={error?.message} />;
   return (
-    <div className="container mx-auto py-4 px-3 min-h-[100vh] flex flex-col gap-3">
+    <div className="container mx-auto py-4 px-3 min-h-screen flex flex-col gap-3">
       <Link to="/">
         <Button className="flex items-center gap-2 self-start">
           <img src={arrowIcon} alt="arrowIcon" className="w-4" />
           Back to list
         </Button>
       </Link>
-      <div className="flex flex-col gap-4">
-        <div className="bg-gradient-to-r from-purple-500 to-pink-500 p-4 rounded text-white text-center">
-          <h1 className="text-xl">⚡Name</h1>
-          <p>#004</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-          <div>
-            <div className="bg-gray-100 rounded-full w-64 h-64 mx-auto flex items-center justify-center">
-              <img
-                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/31.png"
-                alt=""
-                className="w-full h-full"
-              />
-            </div>
+      {isLoading ? (
+        <DetailsShimmer />
+      ) : (
+        <div className="flex flex-col gap-4">
+          <div className="bg-linear-to-r from-purple-500 to-pink-500 p-4 rounded text-white text-center">
+            <h1 className="text-xl">⚡{data?.name}</h1>
+            <p>#{formattedId}</p>
           </div>
-          <div className="flex flex-col gap-3">
-            <div className="grid grid-cols-2 gap-2 items-start">
-              <div className="bg-gray-50 p-4 rounded text-center">
-                <p className="text-sm text-gray-500">Height</p>
-                <p className="font-bold text-xl">0.6m</p>
-              </div>
-              <div className="bg-gray-50 p-4 rounded text-center">
-                <p className="text-sm text-gray-500">Weight</p>
-                <p className="font-bold text-xl">6.9kg</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+            <div>
+              <div className="bg-gray-100 rounded-full w-64 h-64 mx-auto flex items-center justify-center">
+                <img
+                  src={data?.sprites.front_default}
+                  alt=""
+                  className="w-full h-full"
+                />
               </div>
             </div>
             <div className="flex flex-col gap-3">
-              <h3 className="font-bold text-xl">Types</h3>
-              <div className="flex gap-2">
-                <p className="bg-gray-50 p-1 px-3 rounded border border-gray-200">
-                  Fire
-                </p>
-                <p className="bg-gray-50 p-1 px-3 rounded border border-gray-200">
-                  Water
-                </p>
+              <div className="grid grid-cols-2 gap-2 items-start">
+                <div className="bg-gray-50 p-4 rounded text-center">
+                  <p className="text-sm text-gray-500">Height</p>
+                  <p className="font-bold text-xl">{data?.height}m</p>
+                </div>
+                <div className="bg-gray-50 p-4 rounded text-center">
+                  <p className="text-sm text-gray-500">Weight</p>
+                  <p className="font-bold text-xl">{data?.weight}kg</p>
+                </div>
+              </div>
+              <div className="flex flex-col gap-3">
+                <h3 className="font-bold text-xl">Types</h3>
+                <div className="flex gap-2">
+                  {data?.types.map((type) => (
+                    <p className="bg-gray-50 p-1 px-3 rounded border border-gray-200">
+                      {type.type.name}
+                    </p>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
