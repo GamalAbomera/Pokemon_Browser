@@ -5,7 +5,7 @@ import { extractQueryParams } from "../utils/urls";
 
 export function usePokemonListQuery(params?: Record<string, string | number>) {
   return useQuery({
-    queryKey: ["pokemon"],
+    queryKey: ["pokemon", params?.offset, params?.limit],
     queryFn: () => pokemonApi.get<PokemonList>(params),
   });
 }

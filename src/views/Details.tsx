@@ -8,7 +8,7 @@ import Error from "../components/layout/Error";
 export default function Details() {
   const { id } = useParams();
   const formattedId = formatId(id ? +id : 0);
-  const { data, isLoading, isError, error } = usePokemonDetailsQuery(
+  const { data, isFetching, isError, error } = usePokemonDetailsQuery(
     id ? +id : 0
   );
   if (isError) return <Error message={error?.message} />;
@@ -20,7 +20,7 @@ export default function Details() {
           Back to list
         </Button>
       </Link>
-      {isLoading ? (
+      {isFetching ? (
         <DetailsShimmer />
       ) : (
         <div className="flex flex-col gap-4">

@@ -2,19 +2,28 @@ import ListPageTemplate from "../templates/ListPageTemplate";
 import Pagination from "../components/ui/organisms/Pagination";
 import { useState } from "react";
 import { usePokemonListQuery } from "../api/pokemonQueries";
+import Error from "../components/layout/Error";
+import { useSearchParams } from "react-router";
 
 export default function PagenatedList() {
-  const [page, setPage] = useState(1);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const page = Number(searchParams.get("page")) || 1;
+
   const [limit] = useState(10);
   const offset = (page - 1) * limit;
   const { isFetching, isError, data, error, refetch } = usePokemonListQuery({
     offset,
     limit,
   });
-  const handlePageChange = (page: number) => {
-    setPage(page);
+
+  const handlePageChange = (value: number) => {
+    searchParams.set("page", value.toString());
+    setSearchParams(searchParams);
     refetch();
   };
+
+  if (isError) return <Error message={error?.message} />;
   return (
     <div className="min-h-screen bg-blue-100 flex flex-col gap-5">
       <ListPageTemplate

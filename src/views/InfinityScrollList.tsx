@@ -1,6 +1,7 @@
 import { useEffect, useCallback } from "react";
 import { useInfinityPokemonListQuery } from "../api/pokemonQueries";
 import ListPageTemplate from "../templates/ListPageTemplate";
+import Error from "../components/layout/Error";
 
 export default function InfinityScrollList() {
   const { data, fetchNextPage, error, isError, isFetching, hasNextPage } =
@@ -42,11 +43,7 @@ export default function InfinityScrollList() {
       {!hasNextPage && !isFetching ? (
         <div className="p-4 text-gray-600">No more data</div>
       ) : null}
-      {isError && (
-        <div className="p-4 text-red-600">
-          Error: {error instanceof Error ? error.message : "Failed to load"}
-        </div>
-      )}
+      {isError ? <Error message={error?.message} /> : null}
     </div>
   );
 }
