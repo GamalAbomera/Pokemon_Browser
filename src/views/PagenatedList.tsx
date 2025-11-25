@@ -16,19 +16,21 @@ export default function PagenatedList() {
     refetch();
   };
   return (
-    <div className="min-h-[100vh] bg-blue-100 flex flex-col gap-5">
+    <div className="min-h-screen bg-blue-100 flex flex-col gap-5">
       <ListPageTemplate
         isFetching={isFetching}
         results={data?.results}
         page="pagenated"
       />
-      <Pagination
-        count={data?.count || 0}
-        currentPage={page}
-        limit={limit}
-        offset={offset}
-        onChange={handlePageChange}
-      />
+      {data?.results.length ? (
+        <Pagination
+          count={data?.count || 0}
+          currentPage={page}
+          limit={limit}
+          offset={offset}
+          onChange={handlePageChange}
+        />
+      ) : null}
     </div>
   );
 }

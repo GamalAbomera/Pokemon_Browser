@@ -26,7 +26,7 @@ export default function Pagination({
   };
   return (
     <div className="flex flex-col gap-2 items-center p-2">
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1 flex-wrap justify-center">
         <Button
           disabled={currentPage === 1}
           onClick={() => handlePageChange(currentPage - 1)}
@@ -60,7 +60,7 @@ export default function Pagination({
           Next
         </Button>
       </div>
-      <p>
+      <p className="text-center text-gray-600">
         Page {currentPage} of {pagesCount} {limit} Pokemon shown at this page
       </p>
     </div>

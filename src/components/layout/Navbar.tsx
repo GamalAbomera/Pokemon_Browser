@@ -18,7 +18,7 @@ export default function Navbar() {
     },
   ];
   return (
-    <nav className="flex flex-col items-center gap-4 px-3 py-4">
+    <nav className="flex flex-col items-center gap-4 px-3 py-4 text-center">
       <h1 className="text-3xl font-bold">⚡Pokédex</h1>
       <p className="text-gray-500">Discover and explore Pokemon with {page}</p>
       <div className="flex gap-2">
