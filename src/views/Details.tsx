@@ -4,14 +4,14 @@ import { Link, useParams } from "react-router";
 import { formatId } from "../utils/numbers";
 import { usePokemonDetailsQuery } from "../api/pokemonQueries";
 import DetailsShimmer from "../components/ui/organisms/DetailsShimmer";
-import Error from "../components/layout/Error";
+import ErrorFallback from "../components/error/ErrorFallback";
 export default function Details() {
   const { id } = useParams();
   const formattedId = formatId(id ? +id : 0);
   const { data, isFetching, isError, error } = usePokemonDetailsQuery(
     id ? +id : 0
   );
-  if (isError) return <Error message={error?.message} />;
+  if (isError) return <ErrorFallback error={error} />;
   return (
     <div className="container mx-auto py-4 px-3 min-h-screen flex flex-col gap-3">
       <Link to="/">

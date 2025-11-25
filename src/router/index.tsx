@@ -1,5 +1,8 @@
 import { createBrowserRouter } from "react-router";
 import { lazy, Suspense } from "react";
+import ErrorBoundary from "../components/error/ErrorBoundary";
+import Loading from "../components/loaders/Loading";
+
 const PagenatedList = lazy(() => import("../views/PagenatedList"));
 const InfinityScrollList = lazy(() => import("../views/InfinityScrollList"));
 const Details = lazy(() => import("../views/Details"));
@@ -8,25 +11,31 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: (
-      <Suspense fallback={<div>Loading...</div>}>
-        <PagenatedList />
-      </Suspense>
+      <ErrorBoundary>
+        <Suspense fallback={<Loading />}>
+          <PagenatedList />
+        </Suspense>
+      </ErrorBoundary>
     ),
   },
   {
     path: "/infinity-scroll-list",
     element: (
-      <Suspense fallback={<div>Loading...</div>}>
-        <InfinityScrollList />
-      </Suspense>
+      <ErrorBoundary>
+        <Suspense fallback={<Loading />}>
+          <InfinityScrollList />
+        </Suspense>
+      </ErrorBoundary>
     ),
   },
   {
     path: "/details/:id",
     element: (
-      <Suspense fallback={<div>Loading...</div>}>
-        <Details />
-      </Suspense>
+      <ErrorBoundary>
+        <Suspense fallback={<Loading />}>
+          <Details />
+        </Suspense>
+      </ErrorBoundary>
     ),
   },
 ]);
