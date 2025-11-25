@@ -1,20 +1,33 @@
 import { createBrowserRouter } from "react-router";
-import PagenatedList from "../views/PagenatedList";
-import InfinityScrollList from "../views/InfinityScrollList";
-import Details from "../views/Details";
+import { lazy, Suspense } from "react";
+const PagenatedList = lazy(() => import("../views/PagenatedList"));
+const InfinityScrollList = lazy(() => import("../views/InfinityScrollList"));
+const Details = lazy(() => import("../views/Details"));
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <PagenatedList />,
+    element: (
+      <Suspense fallback={<div>Loading...</div>}>
+        <PagenatedList />
+      </Suspense>
+    ),
   },
   {
     path: "/infinity-scroll-list",
-    element: <InfinityScrollList />,
+    element: (
+      <Suspense fallback={<div>Loading...</div>}>
+        <InfinityScrollList />
+      </Suspense>
+    ),
   },
   {
     path: "/details/:id",
-    element: <Details />,
+    element: (
+      <Suspense fallback={<div>Loading...</div>}>
+        <Details />
+      </Suspense>
+    ),
   },
 ]);
 
