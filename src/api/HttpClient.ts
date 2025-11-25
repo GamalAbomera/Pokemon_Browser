@@ -7,7 +7,7 @@ class HttpClient {
   }
 
   get<T>(
-    params?: Record<string, string | number>,
+    params?: Record<string, string | number | null>,
     extra: string = ""
   ): Promise<T> {
     return axios.get(this.baseUrl + extra, { params }).then((res) => res.data);

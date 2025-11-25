@@ -17,7 +17,11 @@ export default function PagenatedList() {
   };
   return (
     <div className="min-h-[100vh] bg-blue-100 flex flex-col gap-5">
-      <ListPageTemplate isLoading={isFetching} results={data?.results} />
+      <ListPageTemplate
+        isFetching={isFetching}
+        results={data?.results}
+        page="pagenated"
+      />
       <Pagination
         count={data?.count || 0}
         currentPage={page}

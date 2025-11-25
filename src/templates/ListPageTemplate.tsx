@@ -4,18 +4,26 @@ import PokemonListShimmer from "../components/ui/organisms/PokemonListShimmer";
 import type { PokemonList as PokemonListType } from "../types/pokemonTypes";
 
 interface ListPageTemplateProps {
-  isLoading: boolean;
+  isFetching: boolean;
   results?: PokemonListType["results"];
+  page: string;
 }
 export default function ListPageTemplate({
-  isLoading,
+  isFetching,
   results,
+  page,
 }: ListPageTemplateProps) {
   return (
     <div>
       <Navbar />
-      <div className="container mx-auto">
-        {isLoading ? <PokemonListShimmer /> : <PokemonList results={results} />}
+      <div className="container mx-auto flex flex-col gap-4">
+        {page === "infinity" || !isFetching ? (
+          <PokemonList results={results} />
+        ) : null}
+        {isFetching ? <PokemonListShimmer /> : null}
+        {isFetching && (
+          <div className="p-4 text-gray-600"> Loading more Pokemon...</div>
+        )}
       </div>
     </div>
   );

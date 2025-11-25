@@ -1,6 +1,7 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import pokemonApi from "./pokemonApi";
 import type { PokemonList } from "../types/pokemonTypes";
+import { extractQueryParams } from "../utils/urls";
 
 export function usePokemonListQuery(params?: Record<string, string | number>) {
   return useQuery({
@@ -13,15 +14,14 @@ export function useInfinityPokemonListQuery(
   params?: Record<string, string | number>
 ) {
   return useInfiniteQuery({
-    queryKey: ["pokemon"],
+    queryKey: ["pokemon", "infinite", params],
     queryFn: ({ pageParam }) => {
-      console.log(pageParam);
-      return pokemonApi.get<PokemonList>(params);
+      return pokemonApi.get<PokemonList>({ ...params, offset: pageParam });
     },
-    initialPageParam: 0,
+    gcTime: 0,
+    initialPageParam: null,
     getNextPageParam: (lastPage: PokemonList) => {
-      console.log(lastPage);
-      return lastPage.next;
+      return extractQueryParams(lastPage.next || "");
     },
   });
 }
